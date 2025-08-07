@@ -1,0 +1,358 @@
+:root {
+  --main-color: #fc4533;
+  --main-transition: 0.3s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Itim", cursive;
+  background-color: #171717;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--main-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: coral;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #252525;
+}
+
+.btn {
+  color: #fff;
+  background-color: var(--main-color);
+  transition: var(--main-transition);
+}
+
+.btn:hover {
+  background-color: #58eaf0;
+  /* border: 1px solid var(--main-color); */
+}
+
+.main-title {
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: 3px solid var(--main-color);
+  position: relative;
+  transition: var(--main-transition);
+  z-index: 333;
+  font-family: cursive;
+}
+
+.main-title::after,
+.main-title::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--main-color);
+  top: 50%;
+  transform: translateY(-50%);
+  transition: var(--main-transition);
+  z-index: -1;
+}
+
+.main-title::after {
+  right: -50px;
+}
+
+.main-title::before {
+  left: -50px;
+}
+
+.main-title:hover {
+  color: white;
+  border-color: white;
+  transition-delay: 0.5s;
+}
+
+.main-title:hover::before {
+  animation: go-to-right 0.5s linear forwards;
+}
+
+.main-title:hover::after {
+  animation: go-to-left 0.5s linear forwards;
+}
+
+/* Start navbar  */
+.navbar {
+  background-color: #252525;
+  color: #fff !important;
+  box-shadow: 0 0 10px #000;
+}
+
+.navbar .navbar-toggler {
+  border-color: #fff;
+  color: white !important;
+  font-size: 20px;
+}
+
+.navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar .navbar-toggler[aria-expanded="true"],
+.navbar .navbar-toggler>svg:hover {
+  border-color: var(--main-color);
+  color: var(--main-color);
+}
+
+.navbar .navbar-nav .nav-item .nav-link {
+  padding: 0.8rem 1.5rem;
+}
+
+.navbar .navbar-nav .nav-item .nav-link,
+.navbar-brand {
+  color: #fff !important;
+}
+
+.navbar .navbar-nav .nav-item .nav-link.active,
+.navbar .navbar-nav .nav-item .nav-link:hover {
+  color: #fc4533 !important;
+  transition: var(--main-transition);
+}
+
+.navbar .navbar-brand::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  bottom: 0;
+  width: 24px;
+  height: 20px;
+  border-bottom: 5px solid var(--main-color);
+  border-left: 5px solid var(--main-color);
+}
+
+.navbar .navbar-brand::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 0;
+  width: 24px;
+  height: 20px;
+  border-top: 5px solid var(--main-color);
+  border-right: 5px solid var(--main-color);
+}
+
+.navbar .icon>svg:hover {
+  transition: var(--main-transition);
+  transform: translateY(-5px);
+  color: var(--main-color);
+  cursor: pointer;
+}
+
+/* End navbar  */
+/* Start Landing  */
+.landing {
+  background-color: #171717;
+}
+
+.landing .container .info h1>span {
+  font-family: "Clicker Script", cursive;
+  color: var(--main-color);
+}
+
+.landing img {
+  filter: drop-shadow(1px 10px 15px #58eaf0);
+}
+
+.landing .container .info h3>span {
+  color: var(--main-color);
+  animation: heart 2s infinite linear alternate;
+}
+
+.landing .container .image::before {
+  content: "";
+  position: absolute;
+  left: 77px;
+  top: -20px;
+  width: 70px;
+  height: 70px;
+  border-top: 5px solid var(--main-color);
+  border-left: 5px solid var(--main-color);
+}
+
+.landing .container .image::after {
+  content: "";
+  position: absolute;
+  right: 60px;
+  bottom: -20px;
+  width: 70px;
+  height: 70px;
+  border-bottom: 5px solid var(--main-color);
+  border-right: 5px solid var(--main-color);
+}
+
+.landing .ico {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100px;
+  animation: up-down 1s infinite linear;
+}
+
+.landing .ico svg {
+  color: var(--main-color) !important;
+}
+
+/* End Landing  */
+/* Start About-me  */
+.about-me .content h3>span {
+  color: var(--main-color);
+}
+
+.about-me .imge img {
+  filter: drop-shadow(1px 10px 15px rgb(250, 113, 33, 0.925));
+  filter: drop-shadow(1px 10px 15px #58eaf0);
+}
+
+@media (max-width: 767px) {
+  .about-me .imge img {
+    width: 100% !important;
+  }
+}
+
+/* End About-me  */
+/* Start Skills  */
+.skills-me .name-progress {
+  color: var(--main-color);
+}
+
+.skills-me .progress {
+  background-color: #eee;
+}
+
+.skills-me .progress .progress-bar {
+  background-color: #2ca6a8;
+}
+
+/* End Skills  */
+/* Start Contct Us  */
+.contact .container>p {
+  color: var(--main-color);
+}
+
+.contact .box svg {
+  color: var(--main-color);
+}
+
+.contact form input {
+  background-color: #eee !important;
+}
+
+.contact form label {
+  color: #000;
+}
+
+.contact form label::after {
+  background-color: #eee !important;
+}
+
+.contact form .form-control:focus,
+.contact form textarea:focus {
+  box-shadow: 0 0 10px #2ca6a8 !important;
+}
+
+.contact form textarea {
+  resize: none;
+  background-color: #eee !important;
+}
+
+/* End Contct Us  */
+/* .carousel-indicators button.active {
+  background-color: var(--main-color);
+}
+.carousel-item h5 {
+  color: #000;
+  font-weight: bolder;
+  font-size: 30px;
+  display: inline-block;
+} */
+/* Start Portfolio  */
+.Portfolio .project {
+  width: 300px;
+  transition: var(--main-transition);
+}
+
+.Portfolio .project .info {
+  height: 0;
+  left: 0;
+  bottom: 0;
+  background-image: linear-gradient(rgb(0, 0, 0, 0.6), #fc4533);
+  transition: var(--main-transition);
+}
+
+.Portfolio .project .info a {
+  width: 30px;
+  height: 30px;
+  color: var(--main-color);
+  font-size: 13px;
+}
+
+.Portfolio .project:hover .info {
+  height: 100%;
+  padding: 0 0.5rem;
+}
+
+.im {
+  height: 155.4px;
+}
+
+/* End Portfolio  */
+/* Start Animaintion  */
+@keyframes go-to-right {
+  50% {
+    left: 0;
+  }
+
+  100% {
+    border-radius: 0;
+    width: 50%;
+    height: 100%;
+    left: 0;
+  }
+}
+
+@keyframes go-to-left {
+  50% {
+    right: 0;
+  }
+
+  100% {
+    border-radius: 0;
+    width: 50%;
+    height: 100%;
+    right: 0;
+  }
+}
+
+@keyframes heart {
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes up-down {
+  50% {
+    bottom: 105px;
+  }
+}
+
+/* End Animaintion  */
